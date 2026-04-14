@@ -1,0 +1,26 @@
+TỪ PHÂN TÍCH ĐẾN THIẾT KẾ 
+1. Sinh viên tạo folder BOOKSTORE_02 
+2. Tạo các folder con trong BOOKSTORE_02  
+- ANALYSIS 
+- DATAMODEL 
+- DESIGN  
+3. ĐÁNH GIÁ TẠI LỚP VÀ ĐÁNH GIÁ TỪNG BUỔI HỌC 
+============================================== 
+BIỂU ĐỒ LỚP PHÂN TÍCH 
+Biểu đồ nay sẽ lưu vào cả 3 folder ANALYSIS với tên file analysis, 
+DATAMODEL với tên file datamodel và DESIGN với tên design 
+  
+ 
+DATAMODEL 
+Vào folder DATAMODEL mở file và thêm 
+ 
+
+ 
+DESIGN 
+Vào folder DESIGN mở file và tiến hành theo hướng dẫn trên lớp 
+ 
+ 
+CODE 
+Sinh code bởi chat và code….. 
+ 
+

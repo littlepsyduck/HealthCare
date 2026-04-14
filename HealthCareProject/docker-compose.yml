@@ -1,0 +1,264 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+      POSTGRES_DB: healthcare_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  rabbitmq:
+    image: rabbitmq:3.12-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  neo4j:
+    image: neo4j:5.12
+    environment:
+      NEO4J_AUTH: neo4j/testpassword
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    volumes:
+      - neo4j_data:/data
+    restart: unless-stopped
+
+  # --- Core Business Area ---
+  auth-service:
+    build: 
+      context: ./auth-service
+    ports:
+      - "8012:8000"
+    environment:
+      - DB_NAME=auth_db
+      - DB_USER=postgres
+      - DB_PASSWORD=${DB_PASSWORD:-postgres}
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - RABBITMQ_URL=amqp://guest:guest@rabbitmq:5672/
+      - JWT_SECRET=${JWT_SECRET:-super-secret-key-for-dev}
+    volumes:
+      - ./shared_ddd:/app/shared_ddd
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+
+  patient-service:
+    build: 
+      context: ./patient-service
+    ports:
+      - "8001:8000"
+    environment:
+      - DB_NAME=patient_db
+      - DB_USER=postgres
+      - DB_PASSWORD=${DB_PASSWORD:-postgres}
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - RABBITMQ_URL=amqp://guest:guest@rabbitmq:5672/
+    volumes:
+      - ./shared_ddd:/app/shared_ddd
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+
+  pharmacy-service:
+    build: 
+      context: ./pharmacy-service
+    ports:
+      - "8002:8000"
+    environment:
+      - DB_NAME=pharmacy_db
+      - DB_USER=postgres
+      - DB_PASSWORD=${DB_PASSWORD:-postgres}
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - RABBITMQ_URL=amqp://guest:guest@rabbitmq:5672/
+    volumes:
+      - ./shared_ddd:/app/shared_ddd
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+
+  medical-catalog-service:
+    build: 
+      context: ./medical-catalog-service
+    ports:
+      - "8003:8000"
+    environment:
+      - DB_NAME=catalog_db
+      - DB_USER=postgres
+      - DB_PASSWORD=${DB_PASSWORD:-postgres}
+      - DB_HOST=postgres
+      - DB_PORT=5432
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  prescription-service:
+    build: 
+      context: ./prescription-service
+    ports:
+      - "8004:8000"
+    environment:
+      - DB_NAME=prescription_db
+      - DB_USER=postgres
+      - DB_PASSWORD=${DB_PASSWORD:-postgres}
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - RABBITMQ_URL=amqp://guest:guest@rabbitmq:5672/
+    volumes:
+      - ./shared_ddd:/app/shared_ddd
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+
+  dispensing-service:
+    build: 
+      context: ./dispensing-service
+    ports:
+      - "8005:8000"
+    environment:
+      - DB_NAME=dispensing_db
+      - DB_USER=postgres
+      - DB_PASSWORD=${DB_PASSWORD:-postgres}
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - RABBITMQ_URL=amqp://guest:guest@rabbitmq:5672/
+    volumes:
+      - ./shared_ddd:/app/shared_ddd
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+
+  medical-review-service:
+    build: 
+      context: ./medical-review-service
+    ports:
+      - "8006:8000"
+    environment:
+      - DB_NAME=medical_review_db
+      - DB_USER=postgres
+      - DB_PASSWORD=${DB_PASSWORD:-postgres}
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - RABBITMQ_URL=amqp://guest:guest@rabbitmq:5672/
+    volumes:
+      - ./shared_ddd:/app/shared_ddd
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # --- AI Services Context ---
+  recommender-ai-service:
+    build: 
+      context: ./recommender-ai-service
+    ports:
+      - "8009:8000"
+    environment:
+      - DB_NAME=recommender_db
+      - DB_USER=postgres
+      - DB_PASSWORD=${DB_PASSWORD:-postgres}
+      - DB_HOST=postgres
+      - DB_PORT=5432
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  treatment-recommender-service:
+    build: 
+      context: ./treatment-recommender-service
+    ports:
+      - "8011:8000"
+    environment:
+      - NEO4J_URI=bolt://neo4j:7687
+      - NEO4J_USER=neo4j
+      - NEO4J_PASSWORD=testpassword
+    depends_on:
+      - neo4j
+    restart: unless-stopped
+
+  clinical-advisory-service:
+    build: 
+      context: ./clinical-advisory-service
+    ports:
+      - "8013:8000"
+    environment:
+      - NEO4J_URI=bolt://neo4j:7687
+      - NEO4J_USER=neo4j
+      - NEO4J_PASSWORD=testpassword
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+    depends_on:
+      - neo4j
+    restart: unless-stopped
+
+  # --- Gateway ---
+  api-gateway:
+    build: 
+      context: ./api-gateway
+    ports:
+      - "8000:8000"
+    environment:
+      - AUTH_SERVICE_URL=http://auth-service:8012/api/auth
+      - PATIENT_SERVICE_URL=http://patient-service:8001/api/patients
+      - PHARMACY_SERVICE_URL=http://pharmacy-service:8002/api
+      - CATALOG_SERVICE_URL=http://medical-catalog-service:8003/api/catalog
+      - PRESCRIPTION_SERVICE_URL=http://prescription-service:8004/api/cart
+      - DISPENSING_SERVICE_URL=http://dispensing-service:8005/api/orders
+      - REVIEW_SERVICE_URL=http://medical-review-service:8006/api/reviews
+      - CLINICAL_ADVISORY_URL=http://clinical-advisory-service:8013/api/chat
+      - RECOMMENDER_AI_URL=http://recommender-ai-service:8009/api/recommend
+      - TREATMENT_RECOMMENDER_URL=http://treatment-recommender-service:8011/api/treatment
+    depends_on:
+      - auth-service
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  neo4j_data:

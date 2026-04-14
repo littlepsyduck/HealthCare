@@ -1,0 +1,339 @@
+
+Praise for this book
+“Software Requirements, Third Edition, is the most valuable requirements guidance you will find. 
+Wiegers and Beatty cover the entire landscape of practices that today’s  busin ess analyst is expected 
+to know. Whether you are a veteran of requirements  spec ification or a novice on your first project, 
+this is the book that needs to be on your desk or in your hands.”
+—Gary K. Evans, Agile Coach and Use Case Expert, Evanetics, Inc.
+“It’s a three-peat: Karl Wiegers and Joy Beatty score again with this third edition. From the first 
+ edition in 1999 through each successive edition, the guidance that  Software  Requirements provides 
+has been the foundation of my requirements consulting  prac tice. To beginning and experienced 
+ practitioners alike, I cannot recommend this book highly enough.”
+—Roxanne Miller, President, Requirements Quest
+“The best book on requirements just got better! The third edition’s range of new topics expands 
+the project circumstances it covers. Using requirements in agile environments is perhaps the most 
+ significant, because everyone involved still needs to understand what a new system must do—and 
+agile developers are now an audience who ought to have a good grasp of what’s in this book.”
+—Stephen Withall, author of Software Requirement Patterns
+“The third edition of Software Requirements  is finally available—and it was worth  wait ing so long. Full 
+of practical guidance, it helps readers identify many useful  prac tices for their work. I particularly enjoy 
+the examples and many hands-on  solu tions that can be easily implemented in real-life scenarios.  
+A must-read, not only for  requir ements engineers and analysts but also for project managers.”
+—Dr. Christof Ebert, Managing Director, Vector Consulting Services
+“Karl and Joy have updated one of the seminal works on software requirements,  takin g what 
+was good and improving on it. This edition retains what made the  prev ious  vers ions must-have 
+ references for anyone working in this space and extends it to tackle the challenges faced in today’s 
+complex business and technology environment. Irrespective of the technology, business domain, 
+ methodology, or project type you are working in, this book will help you deliver better outcomes for 
+your  customers.”
+—Shane Hastie, Chief Knowledge Engineer, Software Education
+“Karl Wiegers’s and Joy Beatty’s new book on requirements is an excellent addition to the literature. 
+Requirements for large software applications are one of the most difficult  busin ess topics of the century. 
+This new book will help to smooth out a very rough topic.”
+—T. Capers Jones, VP and CTO, Namcook Analytics LLC
+“Simply put, this book is both a must-read and a great reference for anyone working to define and 
+manage software development projects. In today’s modern software development world, too often 
+sound requirements practices are set aside for the lure of “unencumbered” agile. Karl and Joy have 
+detailed a progressive approach to  mana ging requirements, and detailed how to accommodate the 
+ever-changing approaches to delivering software.”
+—Mark Kulak, Software Development Director, Borland, a Micro Focus company
+“I am so pleased to see the updated book on software requirements from Karl Wiegers and Joy 
+ Beatty. I especially like the latest topic on how to apply effective requirements practices to agile 
+projects, because it is a service that our consultants are engaged in more and more these days. The 
+practical guide and real examples of the many different requirement practices are invaluable.”
+—Doreen Evans, Managing Director of the Requirements and Business Analysis Practice for Robbins Gioia Inc.
+“As an early adopter of Karl’s classic book, Software Requirements , I have been  eage rly awaiting his 
+new edition—and it doesn’t disappoint. Over the years, IT development has undergone a change of 
+focus from large, new, ‘green-field’ projects towards  adop tion of ready-made off-the-shelf solutions 
+and quick-release agile practices. In this latest edition, Karl and Joy explore the implications of these 
+new developments on the requirements process, with invaluable recommendations based not on 
+dogma but on what works, honed from their broad and deep experience in the field.”
+—Howard Podeswa, CEO, Noble Inc., and author of The Business Analyst’s Handbook
+“If you are looking for a practical guide into what software requirements are, how to craft them, and 
+what to do with them, then look no further than 
+Software  Requirements, Third Edition. This usable and 
+readable text walks you through exactly how to approach common requirements-related scenarios. 
+The incorporation of  mult iple stories, case studies, anecdotes, and examples keeps it engaging to 
+read.”
+—Laura Brandenburg, CBAP, Host at Bridging the Gap
+“How do you make a good requirements read better? You add content like Karl and Joy did to 
+ address incorporating product vision, tackling agility issues,  cover ing  requir ements reuse,  tack ling 
+packaged and outsourced software, and addressing specific user classes. You could take an  outs ide 
+look inside of requirements to address process and risk issues and go beyond just capturing 
+ functionality.”
+—Donald J. Reifer, President, Reifer Consultants LLC
+“This new edition keeps pace with the speed of business, both in deepening the foundation of the 
+second edition and in bringing analysts down-to-earth how-to’s for addressing the surge in  agile 
+ development, using features to control scope, improving elicitation techniques, and expanding 
+ modeling. Wiegers and Beatty have put together a must-read for anyone in the profession.”
+—Keith Ellis, President and CEO, Enfocus Solutions Inc., and author of Business Analysis Benchmark
+Software Requirements, 
+Third Edition
+Karl Wiegers and Joy Beatty
+PUBLISHED BY
+Microsoft Press
+A Division of Microsoft Corporation
+One Microsoft Way
+Redmond, Washington 98052-6399
+Copyright © 2013 Karl Wiegers and Seilevel
+All rights reserved. No part of the contents of this book may be reproduced or transmitted in any form or by any 
+means without the written permission of the publisher.
+Library of Congress Control Number: 2013942928
+ISBN: 978-0-7356-7966-5
+Microsoft Press books are available through booksellers and distributors worldwide. If you need support related to this 
+book, email Microsoft Press Book Support at mspinput@microsoft.com. Please tell us what you think of this book at  
+http://www.microsoft.com/learning/booksurvey.
+“Microsoft and the trademarks listed at http://www.microsoft.com/about/legal/en/us/IntellectualProperty/
+Trademarks/EN-US.aspx are trademarks of the Microsoft group of companies.  All other marks are property of 
+their respective owners.”
+The example companies, organizations, products, domain names, email addresses, logos, people, places, and 
+events depicted herein are fictitious. No association with any real company, organization, product, domain name, 
+email address, logo, person, place, or event is intended or should be inferred.
+This book expresses the author’s views and opinions. The information contained in this book is provided without 
+any express, statutory, or implied warranties. Neither the authors, Microsoft Corporation, nor its resellers, or 
+distributors will be held liable for any damages caused or alleged to be caused either directly or indirectly by 
+this book.
+Acquisitions Editor: Devon Musgrave
+Developmental Editors: Devon Musgrave and Carol Dillingham
+Project Editor: Carol Dillingham
+Editorial Production: Christian Holdener, S4Carlisle Publishing Services
+Copyeditor: Kathy Krause
+Indexer: Maureen Johnson
+Cover: Twist Creative • Seattle
+[LSI]
+[2013-09-06]
+For Chris, yet again. Eighth time’s the charm.
+—K.W.
+For my parents, Bob and Joanne, for a lifetime of encouragement.
+—J.B.
+
+Contents at a glance
+Introduction xxv
+Acknowledgments xxx i
+PART I SOFTWARE REQUIREMENTS: WHAT, WHY, AND WHO
+CHAPTER 1 The essential software requirement  3
+CHAPTER 2 Requirements from the customer’s perspective  25
+CHAPTER 3 Good practices for requirements engineering  43
+CHAPTER 4 The business analyst  61
+PART II REQUIREMENTS DEVELOPMENT
+CHAPTER 5 Establishing the business requirements  77
+CHAPTER 6 Finding the voice of the user 101
+CHAPTER 7 Requirements elicitation  119
+CHAPTER 8 Understanding user requirements  143
+CHAPTER 9 Playing by the rules 167
+CHAPTER 10 Documenting the requirements  181
+CHAPTER 11 Writing excellent requirements  203
+CHAPTER 12 A picture is worth 1024 words 221
+CHAPTER 13 Specifying data requirements  245
+CHAPTER 14 Beyond functionality  261
+CHAPTER 15 Risk reduction through prototyping  295
+CHAPTER 16 First things first: Setting requirement priorities  313
+CHAPTER 17 Validating the requirements  329
+CHAPTER 18 Requirements reuse  351
+CHAPTER 19 Beyond requirements development  365
+PART III REQUIREMENTS FOR SPECIFIC PROJECT CLASSES
+CHAPTER 20 Agile projects 383
+CHAPTER 21 Enhancement and replacement projects  393
+CHAPTER 22 Packaged solution projects  405
+CHAPTER 23 Outsourced projects  415
+viii Contents at a glance
+CHAPTER 24 Business process automation projects  421
+CHAPTER 25 Business analytics projects  427
+CHAPTER 26 Embedded and other real-time systems projects  439
+PART IV REQUIREMENTS MANAGEMENT
+CHAPTER 27 Requirements management practices  457
+CHAPTER 28 Change happens 471
+CHAPTER 29 Links in the requirements chain  491
+CHAPTER 30 Tools for requirements engineering  503
+PART V IMPLEMENTING REQUIREMENTS ENGINEERING
+CHAPTER 31 Improving your requirements processes  517
+CHAPTER 32 Software requirements and risk management  537
+Epilogue 549
+Appendix A 551
+Appendix B 559
+Appendix C 575
+Glossary 597
+References 605
+Index 619
+  ix
+Contents
+Introduction  .................................................... xxv
+Acknowledgments .............................................. xxxi
+PART I SOFTWARE REQUIREMENTS: WHAT, WHY, AND WHO
+Chapter 1 The essential software requirement  3
+Software requirements defined  ..................................... 5
+Some interpretations of ”requirement”  ......................... 6
+Levels and types of requirements  .............................. 7
+Working with the three levels  ................................ 12
+Product vs. project requirements  ............................. 14
+Requirements development and management  ....................... 15
+Requirements development  .................................. 15
+Requirements management  .................................. 17
+Every project has requirements  .................................... 18
+When bad requirements happen to good people  .................... 19
+Insufficient user involvement  ................................. 20
+Inaccurate planning ......................................... 20
+Creeping user requirements  .................................. 20
+Ambiguous requirements  .................................... 21
+Gold plating  ............................................... 21
+Overlooked stakeholders  .................................... 22
+Benefits from a high-quality requirements process  ................... 22
+Chapter 2 Requirements from the customer’s perspective  25
+The expectation gap .............................................. 26
+Who is the customer? ............................................. 27
+The customer-development partnership  ............................ 29
+Requirements Bill of Rights for Software Customers  ............. 31
+Requirements Bill of Responsibilities for Software Customers  ..... 33
+x Contents
+Creating a culture that respects requirements  ....................... 36
+Identifying decision makers  ....................................... 38
+Reaching agreement on requirements  .............................. 38
+The requirements baseline  ................................... 39
+What if you don’t reach agreement?  .......................... 40
+Agreeing on requirements on agile projects  ................... 41
+Chapter 3 Good practices for requirements engineering  43
+A requirements development process framework  .................... 45
+Good practices: Requirements elicitation  ............................ 48
+Good practices: Requirements analysis  .............................. 50
+Good practices: Requirements specification  ......................... 51
+Good practices: Requirements validation  ............................ 52
+Good practices: Requirements management  ........................ 53
+Good practices: Knowledge  ....................................... 54
+Good practices: Project management  ............................... 56
+Getting started with new practices  ................................. 57
+Chapter 4 The business analyst 61
+The business analyst role  .......................................... 62
+The business analyst’s tasks  ....................................... 63
+Essential analyst skills ............................................. 65
+Essential analyst knowledge  ....................................... 68
+The making of a business analyst  ................................... 68
+The former user  ............................................ 68
+The former developer or tester  ............................... 69
+The former (or concurrent) project manager  ................... 70
+The subject matter expert  ................................... 70
+The rookie ................................................. 71
+The analyst role on agile projects  .................................. 71
+Creating a collaborative team ...................................... 72
+ Contents xi
+PART II REQUIREMENTS DEVELOPMENT
+Chapter 5 Establishing the business requirements  77
+Defining business requirements  .................................... 78
+Identifying desired business benefits  .......................... 78
+Product vision and project scope  ............................. 78
+Conflicting business requirements  ............................ 80
+Vision and scope document ....................................... 81
+1. Business requirements  .................................... 83
+2. Scope and limitations  ..................................... 88
+3. Business context .......................................... 90
+Scope representation techniques  ................................... 92
+Context diagram ............................................ 92
+Ecosystem map ............................................. 94
+Feature tree ................................................ 95
+Event list ................................................... 96
+Keeping the scope in focus ........................................ 97
+Using business objectives to make scoping decisions  ............ 97
+Assessing the impact of scope changes  ........................ 98
+Vision and scope on agile projects  ................................. 98
+Using business objectives to determine completion  .................. 99
+Chapter 6 Finding the voice of the user 101
+User classes  .................................................... 102
+Classifying users  ........................................... 102
+Identifying your user classes  ................................ 105
+User personas  .................................................. 107
+Connecting with user representatives  .............................. 108
+The product champion  .......................................... 109
+External product champions  ................................ 110
+Product champion expectations  ............................. 111
+Multiple product champions  ................................ 112
+xii Contents
+Selling the product champion idea  ........................... 113
+Product champion traps to avoid ............................ 114
+User representation on agile projects  .............................. 115
+Resolving conflicting requirements  ................................ 116
+Chapter 7 Requirements elicitation 119
+Requirements elicitation techniques  ............................... 121
+Interviews  ................................................ 121
+Workshops ................................................ 122
+Focus groups .............................................. 124
+Observations .............................................. 125
+Questionnaires ............................................ 127
+System interface analysis  ................................... 127
+User interface analysis  ...................................... 128
+Document analysis ......................................... 128
+Planning elicitation on your project  ............................... 129
+Preparing for elicitation .......................................... 130
+Performing elicitation activities  ................................... 132
+Following up after elicitation  ..................................... 134
+Organizing and sharing the notes  ............................ 134
+Documenting open issues  .................................. 135
+Classifying customer input  ....................................... 135
+How do you know when you’re done? ............................. 138
+Some cautions about elicitation  ................................... 139
+Assumed and implied requirements  ............................... 140
+Finding missing requirements  .................................... 141
+Chapter 8 Understanding user requirements  143
+Use cases and user stories  ........................................ 144
+The use case approach ........................................... 147
+Use cases and usage scenarios  .............................. 149
+Identifying use cases  ....................................... 157
+ Contents xiii
+Exploring use cases  ........................................ 158
+Validating use cases ........................................ 160
+Use cases and functional requirements  ....................... 161
+Use case traps to avoid ..................................... 163
+Benefits of usage-centric requirements  ............................ 164
+Chapter 9 Playing by the rules 167
+A business rules taxonomy  ....................................... 169
+Facts ..................................................... 170
+Constraints. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .170
+Action enablers ............................................ 171
+Inferences  ................................................ 173
+Computations ............................................. 173
+Atomic business rules  ...................................... 174
+Documenting business rules  ...................................... 175
+Discovering business rules  ........................................ 177
+Business rules and requirements  .................................. 178
+Tying everything together  ........................................ 180
+Chapter 10 Documenting the requirements  181
+The software requirements specification  ........................... 183
+Labeling requirements  ..................................... 186
+Dealing with incompleteness  ................................ 188
+User interfaces and the SRS  ................................. 189
+A software requirements specification template  .................... 190
+1. Introduction  ............................................ 192
+2. Overall description ....................................... 193
+3. System features  ......................................... 194
+4. Data requirements ....................................... 195
+5. External interface requirements  ........................... 196
+6. Quality attributes  ........................................ 197
+7. Internationalization and localization requirements  ........... 198
+8. [Other requirements] ..................................... 199
+xiv Contents
+Appendix A: Glossary  ...................................... 199
+Appendix B: Analysis models  ................................ 199
+Requirements specification on agile projects  ....................... 199
+Chapter 11 Writing excellent requirements 203
+Characteristics of excellent requirements  ........................... 203
+Characteristics of requirement statements  .................... 204
+Characteristics of requirements collections  .................... 205
+Guidelines for writing requirements  ............................... 207
+System or user perspective  .................................. 207
+Writing style  .............................................. 208
+Level of detail ............................................. 211
+Representation techniques  .................................. 212
+Avoiding ambiguity ........................................ 213
+Avoiding incompleteness ................................... 216
+Sample requirements, before and after  ............................ 217
+Chapter 12 A picture is worth 1024 words 221
+Modeling the requirements  ...................................... 222
+From voice of the customer to analysis models  ..................... 223
+Selecting the right representations  ................................ 225
+Data flow diagram  .............................................. 226
+Swimlane diagram ............................................... 230
+State-transition diagram and state table  ........................... 232
+Dialog map ..................................................... 235
+Decision tables and decision trees  ................................. 239
+Event-response tables  ........................................... 240
+A few words about UML diagrams ................................. 243
+Modeling on agile projects  ....................................... 243
+A final reminder ................................................. 244
